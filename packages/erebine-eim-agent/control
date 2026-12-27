@@ -2,7 +2,7 @@ Package: erebine-eim-agent
 Version: @VERSION@
 Architecture: @ARCH@
 Maintainer: Erebine <hello@erebine.ai>
-Depends: libzmq5, libsodium23, libzstd1, adduser
+Depends: libzmq5, libsodium23, libzstd1, libcurl4t64 | libcurl4, ca-certificates, adduser
 Section: net
 Priority: optional
 Homepage: https://erebine.ai
