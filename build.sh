@@ -3,16 +3,18 @@
 # Build .deb packages from the latest stable Erebine binaries.
 #
 # Resolves the latest release of Erebine/binaries, downloads the Linux
-# binaries for this host architecture, and packages them with dpkg-deb.
+# binaries for one architecture, and packages them with dpkg-deb. Nothing is
+# compiled, so any host can package either architecture.
 #
 # Env:
 #   TAG       release tag to package (default: latest stable release)
+#   ARCH      x86_64 or aarch64 (default: this host's)
 #   GH_TOKEN  optional GitHub token for API/download requests
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="Erebine/binaries"
-ARCH="$(uname -m)"
+ARCH="${ARCH:-$(uname -m)}"
 case "$ARCH" in
   x86_64) DEB_ARCH=amd64 ;;
   aarch64) DEB_ARCH=arm64 ;;

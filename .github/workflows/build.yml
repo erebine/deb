@@ -17,14 +17,14 @@ on:
 
 jobs:
   build:
-    name: Build and release debs (${{ matrix.runner }})
-    runs-on: ${{ matrix.runner }}
+    name: Build and release debs (${{ matrix.arch }})
+    runs-on: [self-hosted, light]
     strategy:
       fail-fast: false
       matrix:
-        runner:
-          - ubuntu-latest
-          #- ubuntu-24.04-arm
+        arch:
+          - x86_64
+          #- aarch64
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -41,7 +41,7 @@ jobs:
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Build packages
-        run: make build TAG="${{ steps.tag.outputs.tag }}"
+        run: make build TAG="${{ steps.tag.outputs.tag }}" ARCH="${{ matrix.arch }}"
 
       - name: Publish packages to release
         env:
@@ -59,7 +59,7 @@ jobs:
           # filename is uploaded beside it and stays the way to pin.
           #
           # The architecture stays in the alias and must not be simplified
-          # out of it. Every runner in the matrix uploads to this one release
+          # out of it. Every job in the matrix uploads to this one release
           # and --clobber lets the last write win in silence, so the moment
           # the arm64 row above is uncommented a shared arch-less name would
           # have that job replace the amd64 package with a binary that will
